@@ -1,0 +1,387 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BAGS Web — An Independent Browser-Based Adaptation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#152e40;font:14px/1.45 system-ui,sans-serif;--ink:#152e40;--line:#dbe3e7;--teal:#08766f;--muted:#536b7a;font-variant-numeric:tabular-nums}main,header>div{max-width:1340px;width:94%;margin:auto}header{background:#102f42;color:white}header>div{min-height:74px;padding:12px 0}.row,nav,button,h2,.logo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row{justify-content:space-between}.logo{font-size:25px;font-weight:750;letter-spacing:-.7px}.logo span{font-weight:450;font-size:14px;color:#d2e4ef;letter-spacing:0;border-left:1px solid #547082;padding:3px 16px;margin-left:7px}button,input,select,textarea{font:inherit;color:inherit;border-radius:7px;border:1px solid #cbd6db;background:white;min-width:0;padding:9px 11px}button{font-size:13px;cursor:pointer;justify-content:center;font-weight:600;gap:7px}button svg,h2 svg{height:17px;width:17px}button:hover{filter:brightness(.94)}header button{background:#193f54;border-color:#4b687a}header button:hover{background:#365569}.primary{background:var(--teal);color:white;border-color:var(--teal)}.title{margin:23px 0 19px}h1,h2,p{margin:0}h1{font-size:25px;letter-spacing:-.7px}h2{font-size:17px;letter-spacing:-.3px}h2 svg{color:var(--teal);width:20px;height:20px}small,p{font-size:13px;color:var(--muted)}.pill{background:#e5edf5;color:#426177;padding:5px 9px;border-radius:5px;font-size:12px;font-weight:600}.layout{display:grid;grid-template-columns:315px minmax(0,1fr);gap:20px;align-items:start}section,aside,dialog{border:1px solid var(--line);border-radius:12px;background:white;box-shadow:0 2px 3px #172d4005;min-width:0;overflow:hidden}aside>div,details,.pad{padding:18px 20px}aside>div+div,details,.control{border-top:1px solid var(--line)}label{display:block;font-size:13px;color:#435e70;margin-top:13px;font-weight:500}input,select,textarea{display:block;width:100%;margin-top:6px;color:var(--ink);font-weight:450;font-size:14px}textarea{font:13px/1.55 monospace;resize:vertical;white-space:pre}input:focus,select:focus,textarea:focus{outline:2px solid #56afa7}.pair,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}summary{font-weight:620;cursor:pointer}aside p,dialog p{margin-top:10px}aside button{width:100%;margin-top:14px}.metrics{grid-template-columns:repeat(4,1fr);margin-bottom:16px}.metrics section{padding:16px 18px}.metrics section:first-child{background:#e0f3ee;border-color:#bedfd8;color:#06665e}.metrics strong{display:block;font-size:26px;letter-spacing:-.7px;margin-top:4px}.metrics small{font-weight:500;letter-spacing:0}.chartTop{padding:18px 22px 6px}.chartTop select{margin:0;width:auto;font-size:13px}.legend{gap:18px;margin:12px 23px;color:#415e6e;font-size:12px}.legend i{display:inline-block;width:20px;border-top:3px solid;margin-right:6px;vertical-align:middle}.control{padding:15px 22px;background:#f7fafb;display:flex;align-items:center;gap:14px}.control input{flex:1;margin:0;padding:0;accent-color:var(--teal)}output{color:#06665e;font-weight:bold;white-space:nowrap}.chart svg{width:100%;display:block}.chart circle{cursor:pointer}.below{margin-top:16px}.tabs{padding:0 20px;gap:22px;border-bottom:1px solid var(--line)}.tabs button{padding:15px 0;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--muted)}.tabs button.active{color:var(--teal);border-color:var(--teal)}.scroll{overflow:auto;max-height:340px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:13px}th,td{padding:11px 15px;border-bottom:1px solid #e6edef}th{position:sticky;top:0;color:#496170;background:#f6f9fa;font-weight:600}tr[data-i]{cursor:pointer}tr[data-i]:hover,.selected{background:#e3f5f0}footer{padding:18px 2px;font-size:13px;line-height:1.7;color:var(--muted)}dialog{width:min(610px,95%);color:inherit;overflow:auto;padding:24px}dialog::backdrop{background:#102d4280}dialog a{color:var(--teal)}#error,.warning{background:#fff1da;color:#794413;padding:13px;border-radius:7px;margin-bottom:12px}#error:empty,.warning:empty,[hidden]{display:none!important}.bar{display:inline-block;background:#12847e;height:9px;border-radius:3px}.check{display:flex;align-items:center;gap:7px}.check input{width:auto;margin:0;accent-color:var(--teal)}.sub{font-weight:650;color:#2c5060;font-size:14px}.mini{background:none;border:0;color:var(--teal);padding:0;width:auto;margin:0}#diagnostic{line-height:1.7}.chart{overflow:auto}.muted{color:var(--muted)}
+@media(max-width:1080px){.layout{grid-template-columns:268px minmax(0,1fr);gap:12px}.metrics{grid-template-columns:1fr 1fr}.logo span{display:none}aside>div,details{padding:14px}.tabs{gap:12px}}
+@media(max-width:760px){.layout{display:flex;flex-direction:column}article,aside{width:100%}article{order:-1}.metrics strong{font-size:20px}.metrics section{padding:12px}.metrics{gap:8px}.title{margin:16px 0}header button{padding:7px}nav{gap:7px}.tabs{gap:10px;padding:0 12px}.tabs button{padding:10px 0}.control{padding:12px;gap:7px}.chartTop{padding:14px}.chart svg{min-width:440px}.logo{font-size:20px}h1{font-size:22px}.legend{margin:5px 14px}}
+@media print{header,aside button,.title button,.control input,.tabs button:not(.active){display:none}.layout{display:block}.scroll,section{overflow:visible;max-height:none}.metrics{grid-template-columns:repeat(4,1fr)}.metrics strong{font-size:16px}table{font-size:9px}th,td{padding:3px}aside{break-after:page}}
+.notice{padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;color:#395569}.notice strong{background:#fff0d6;color:#794411;padding:4px 9px;border-radius:6px}#credits{width:min(680px,95%)}#credits h3{font-size:16px;margin:20px 0 6px}#credits p{font-size:14px;line-height:1.55}#credits .row{position:sticky;top:-24px;background:white;padding:14px 0;border-bottom:1px solid var(--line)}@media(max-width:1220px){.logo span{display:none}}</style>
+<header><div class=row><div class=logo><svg width="41" height="40" viewBox="0 0 44 40"><path stroke="#82d6c8" stroke-width="3" fill="none" stroke-linecap="round" d="M3 9Q11 2 21 8T41 7M3 17Q11 10 21 16T41 15"/><g fill="#edb16c"><ellipse cx="10" cy="27" rx="8" ry="4" transform="rotate(-15 10 27)"/><ellipse cx="23" cy="32" rx="6" ry="4"/><ellipse cx="35" cy="25" rx="7" ry="4" transform="rotate(14 35 25)"/></g></svg>BAGS Web<span>Bedload Assessment in Gravel-bedded Streams</span></div><nav><a id="offline" href="/bags-download" download="BAGS.html" style="color:white;font-size:13px;margin-right:6px" hidden>Download for Windows</a><button onclick="credits.showModal();credits.scrollTop=0">About &amp; Attribution</button><button data-icon="guide" onclick="guide.showModal()">Guide</button><button data-icon="open" onclick="loadfile.click()">Open file</button><button data-icon="save" onclick="save()">Save project</button></nav></div></header>
+<main><div class="row notice"><span><b>Independent AI-assisted adaptation</b> · Original BAGS software by Dr. Yantao Cui</span><strong>Beta — Validation in Progress</strong></div><div class="row title"><nav><h1>Bedload analysis</h1><span class=pill id=badge>Example data</span></nav><nav><button onclick="resetAll()" data-icon="reset">Reset example</button><button class=primary onclick="csv()" data-icon="save" id=exporter>Export CSV</button></nav></div>
+<div class=layout><aside id=panel>
+<div><h2 data-icon="settings">Transport model</h2>
+<label>Equation<select id=method></select></label>
+<label>Compare with<select id=second></select></label>
+<div id=cal hidden><label>Calibration<select id=mode><option value=manual>Use parameters</option><option value=fit>Fit measured samples</option></select></label>
+<div id=bakparams><label>Bakke equation<select id=law><option value=pk>Parker &amp; Klingeman</option><option value=pkm>Parker, Klingeman &amp; McLean</option></select></label><div class=pair id=params><label>τ* reference<input id=ref value="0.0876"></label><label>Exponent<input id=beta value="0.018"></label></div></div>
+<div class=pair id=twoParams><label>Gravel τᵣ (Pa)<input id=tg value="25"></label><label>Sand τᵣ (Pa)<input id=ts value="8"></label></div>
+<div id=observations><label id=obsLabel></label><textarea id=samples aria-label="Observed samples" rows=5></textarea><p>One observation per row. Use flow units selected below and total load in kg/min.</p></div></div>
+</div>
+<div><h2 data-icon="water">Channel geometry</h2>
+<label>Geometry type<select id=geom><option value=width>Bankfull width</option><option value=xs>Surveyed cross section</option></select></label>
+<label id=widthBox>Channel width (<span class=len></span>)<input id=width value=24></label>
+<div id=survey hidden><label>Station, elevation (<span class=len></span>)<textarea rows=6 id=xs>0 4
+5 3.5
+9 3.2
+13 1
+20 0
+28 0.6
+33 3
+40 3.8
+44 4</textarea></label>
+<p>Leave both limits blank for a single channel. Enter channel edge stations to separate floodplains.</p>
+<div class=pair><label>Left edge<input id=left placeholder="Start"></label><label>Right edge<input id=right placeholder="End"></label><label>Left floodplain n<input id=nl value=.08></label><label>Right floodplain n<input id=nr value=.08></label></div></div>
+<div class=pair><label>Bed slope (S)<input id=slope value="0.004"></label><label>Manning’s n<input id=n value="0.035" placeholder="Automatic"></label></div><p>Leave n blank for grain resistance only.</p></div>
+<div><h2 data-icon="flow">Discharge</h2>
+<label>Unit system<select id=units><option value=m>Metric · m, m³/s</option><option value=ft>US customary · ft, ft³/s</option></select></label>
+<label>Flow input<select id=flow><option value=range>Rating curve · 26 flows</option><option value=one>Single discharge</option><option value=duration>Flow duration</option><option value=record>Daily flow record</option></select></label>
+<div class=pair id=rangeBox><label>Min (<span class=q></span>)<input id=qmin value=10></label><label>Max (<span class=q></span>)<input id=qmax value=200></label></div>
+<label id=oneBox>Discharge (<span class=q></span>)<input id=qone value=80></label>
+<label id=durBox>Flow (<span class=q></span>), exceedance (%)<textarea rows=7 id=duration>5 100
+10 80
+20 50
+40 20
+80 5
+120 1
+200 0</textarea></label><label id=recBox>Daily flow (<span class=q></span>), one per line<textarea id=record rows=6></textarea></label></div>
+<details id=sed open><summary>Grain size distributions</summary><p>Paste two columns from Excel. Enter sizes in mm and cumulative percent finer from 0 to 100.</p>
+<label id=surfBox>Surface · mm, % finer<textarea id=surf rows=6>0.5 0
+1 4
+2 12
+4 17
+8 25
+16 38
+32 58
+64 83
+128 100</textarea></label>
+<label id=subBox>Substrate · mm, % finer<textarea id=sub rows=6>2 0
+4 12
+8 26
+16 46
+32 74
+64 95
+128 100</textarea></label><p id=subTip>Use the gravel distribution for substrate models. For a known D50, enter two sizes bracketing it and a middle row at 50%.</p></details>
+<div><button class=primary style="margin:0" onclick="run()">Update analysis</button></div>
+</aside>
+<article><div id=importNote class=warning></div><div id=error role=alert></div><div id=results>
+<div id=metrics class=metrics></div>
+<section><div class="row chartTop"><h2 id=chartTitle>Bedload rating curve</h2><nav><select id=metric aria-label="Chart variable"><option value=total>Bedload</option><option value=h>Water depth</option><option value=phi>Transport stage</option><option value=tau>Shear stress</option></select><select id=scale aria-label="Chart scale"><option value=linear>Linear</option><option value=log>Log–log</option></select></nav></div>
+<nav class=legend id=legend></nav><div class=chart id=chart></div>
+<div class=control><b>Discharge</b><input type=range id=cursor aria-label="Selected discharge" min=0 max=25 value=19><output id=level></output></div></section>
+<section class=below><nav class=tabs><button class=active>Transport rates</button><button>Grain fractions</button><button>Bed material</button><button>Hydraulics</button></nav><div id=detail></div></section>
+<footer><div class=warning id=warnings></div><div id=diagnostic></div><p>BAGS Web · Check results against the original workbook before design use.</p></footer>
+</div></article></div></main>
+<input type=file hidden id=loadfile accept=".json,.xlsm">
+<dialog id="credits" aria-labelledby="creditsTitle"><div class="row"><h2 id="creditsTitle">About &amp; Attribution</h2><button onclick="credits.close()">Close</button></div><h3>BAGS Web — An Independent Browser-Based Adaptation</h3><p>The USDA Forest Service distributes BAGS (Bedload Assessment in Gravel-bedded Streams), a public-domain government program. This adaptation uses the November 2008 Excel workbook, Update 01.</p><p>Dr. Yantao Cui designed and coded the original BAGS software. The workbook names John Pitlick, Peter Wilcock, John Potyondy, Paul Bakke and Yantao Cui as major technical contributors.</p><p>Bill McDavitt of The Channel Restorationist initiated and coordinated the web adaptation. He had no role in developing the original spreadsheet, VBA code or transport equations. OpenAI’s ChatGPT and Codex generated the browser code using the original VBA as a reference.</p><p>This independent adaptation has no official affiliation with or endorsement from the USDA Forest Service or the original developers. It comes without warranty. Verify results independently before scientific, engineering or regulatory use.</p><p><a href="https://www.fs.usda.gov/biology/nsaec/products-tools.html" target="_blank" rel="noopener">Original USDA Forest Service tools</a></p><h3>Beta — Validation in Progress</h3><p>One saved Wilcock &amp; Crowe run matched the workbook to floating-point precision across 26 discharges and seven grain classes (182 rates). This comparison covers one input set. The other five methods and the calibration routines still need independent numerical checks.</p><h3>Manual and transport equations</h3><p>Pitlick, J., Cui, Y. &amp; Wilcock, P. (2009). Manual for computing bed load transport using BAGS (Bedload Assessment for Gravel-bed Streams) software. USDA Forest Service, RMRS-GTR-223. <a href="https://doi.org/10.2737/RMRS-GTR-223" target="_blank" rel="noopener">DOI</a></p><p>Wilcock, P. R. &amp; Crowe, J. C. (2003). Surface-based transport model for mixed-size sediment. Journal of Hydraulic Engineering 129, 120–128. <a href="https://doi.org/10.1061/(ASCE)0733-9429(2003)129:2(120)" target="_blank" rel="noopener">DOI</a></p><p>Parker, G. (1990). Surface-based bedload transport relation for gravel rivers. Journal of Hydraulic Research 28, 417–436. <a href="https://doi.org/10.1080/00221689009499058" target="_blank" rel="noopener">DOI</a></p><p>Parker, G. &amp; Klingeman, P. C. (1982). On why gravel bed streams are paved. Water Resources Research 18, 1409–1423. <a href="https://doi.org/10.1029/WR018i005p01409" target="_blank" rel="noopener">DOI</a></p><p>Parker, G., Klingeman, P. C. &amp; McLean, D. G. (1982). Bedload and size distribution in paved gravel-bed streams. Journal of the Hydraulics Division 108, 544–571. <a href="https://doi.org/10.1061/JYCEAJ.0005854" target="_blank" rel="noopener">DOI</a></p><p>Wilcock, P. R. (2001). Toward a practical method for estimating sediment-transport rates in gravel-bed rivers. Earth Surface Processes and Landforms 26, 1395–1408. <a href="https://doi.org/10.1002/esp.301" target="_blank" rel="noopener">DOI</a></p><p>Bakke, P. D., Basdekas, P. O., Dawdy, D. R. &amp; Klingeman, P. C. (1999). Calibrated Parker-Klingeman model for gravel transport. Journal of Hydraulic Engineering 125, 657–660. <a href="https://doi.org/10.1061/(ASCE)0733-9429(1999)125:6(657)" target="_blank" rel="noopener">DOI</a></p><h3>Original BAGS user agreement</h3><p>This software is in the public domain, and the recipient may not assert any proprietary rights thereto nor represent it to anyone as other than a Government-produced program.  BAGS is provided “as-is” without warranty of any kind, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose.  The user assumes all responsibility for the accuracy and suitability of this program for a specific application. In no event will the USDA Forest Service, Johns Hopkins University, the University of Colorado-Boulder, or Stillwater Sciences be liable for any damages, including lost profits, lost savings, or other incidental or consequential damages arising from the use of or the inability to use this program.</p><p><a href="https://github.com/BillMcDavitt/bags" target="_blank" rel="noopener">Source code and revision history</a></p></dialog><dialog id=guide><div class=row><h2>Using BAGS Web</h2><button onclick="guide.close()">Close</button></div>
+<p><b>Start with the synthetic example.</b> Choose a transport equation and an optional comparison. Move the discharge slider or select a row. Cards and grain fractions describe the primary model. Settings update when you leave a field.</p>
+<p><b>Choose the bed material.</b> Wilcock &amp; Crowe (2003) uses surface sand and gravel. Parker (1990) removes material at and below 2 mm and renormalizes the gravel. Parker &amp; Klingeman (1982) uses substrate classes. Parker, Klingeman &amp; McLean (1982) uses substrate D50 only.</p>
+<p><b>Calibrated methods.</b> Wilcock (2001) separates sand and gravel. Bakke et al. (1999) fits a reference stress and hiding exponent. Supply site parameters or at least two measured samples. The starting parameters are illustrative. Fitting minimizes squared log errors with a bounded numerical search. It can differ from Excel. Fit the calibrated models separately.</p>
+<p><b>Hydraulics.</b> The width option assumes a wide channel. Cross sections use 1,000 strips and 50 depth steps. Floodplain conveyance contributes to flow, with transport in the main channel only. Depth is measured from the lowest bed point. Manning correction applies when n is at least the grain value, except for Wilcock (2001). Grain sizes always use mm, loads kg/min and stress Pa.</p>
+<p><b>Flow duration.</b> Enter increasing flows with exceedance decreasing from 100 to 0%. BAGS samples 26 exceedance levels. Annual mass uses trapezoidal integration and a 365-day year. For Wilcock (2001), transport stage refers to gravel. Log plots omit zero rates.</p>
+<p><b>Files.</b> Paste numeric data with commas, spaces or tabs. Open file reads a saved BAGS 2008 .xlsm Input sheet or a project JSON from Save project. For workbooks it uses the first selected model and metric inputs. Check site parameters before use. Calibration samples must be entered separately. Export CSV includes all flows and fractional loads. Excel macros do not run. Data stays in this browser unless you save it.</p>
+<p><b>Source and limitations.</b> Based on the public-domain government program BAGS, November 2008 Update 01, from the <a href="https://www.fs.usda.gov/biology/nsaec/products-tools.html" target="_blank" rel="noopener">USDA Forest Service</a>. Independent adaptation, supplied as is without warranty. Only the Wilcock &amp; Crowe implementation has been checked against one saved workbook run. Other methods and calibration remain unverified. Users are responsible for suitability and accuracy.</p><p><button onclick="guide.close();print()">Print analysis</button></p></dialog>
+<script>
+const cp=[[1e-05, 1.011, 0.8157], [0.7639, 1.011, 0.8157], [0.8601, 1.01, 0.8182], [0.9096, 1.008, 0.8233], [0.9615, 1.004, 0.8333], [1, 0.9997, 0.8439], [1.055, 0.9903, 0.8621], [1.108, 0.9789, 0.8825], [1.197, 0.9567, 0.9214], [1.302, 0.9273, 0.9723], [1.407, 0.8964, 1.025], [1.529, 0.8604, 1.083], [1.641, 0.8287, 1.13], [1.702, 0.8123, 1.153], [1.832, 0.7796, 1.196], [1.937, 0.7554, 1.225], [2.044, 0.7326, 1.25], [2.261, 0.6928, 1.287], [2.499, 0.6585, 1.313], [2.732, 0.6345, 1.333], [2.993, 0.615, 1.352], [3.477, 0.5877, 1.38], [4.075, 0.564, 1.403], [4.469, 0.5523, 1.414], [5.016, 0.5395, 1.426], [6.158, 0.5209, 1.444], [7.821, 0.5045, 1.458], [10.06, 0.4917, 1.469], [14.38, 0.479, 1.48], [19.97, 0.4712, 1.486], [25.79, 0.4668, 1.49], [38.57, 0.462, 1.493], [68.74, 0.4578, 1.497], [91.95, 0.4564, 1.498], [231.2, 0.4541, 1.499], [2320, 0.4527, 1.5]];
+const g=9.81,R=1.65,K=159000,sum=a=>a.reduce((x,y)=>x+y,0),{log,exp,sqrt,max,min,abs}=Math;
+function ensure(b,t){if(!b)throw Error(t)}
+function interp(p,x,k=1){
+ if(x<=p[0][0])return p[0][k]
+ for(let i=1;i<p.length;i++)if(x<=p[i][0]){
+ let a=p[i-1],b=p[i];return a[k]+(b[k]-a[k])*(x-a[0])/(b[0]-a[0])}
+ return p.at(-1)[k]
+}
+const pct=(p,f)=>exp(interp(p.map(([d,v])=>[v,log(d)]),f))
+function grains(p,gravel){
+ ensure(p.length>1&&p[0][1]===0&&p.at(-1)[1]===100&&p.every(([d,f],i)=>d>0&&(!i||d>p[i-1][0]&&f>=p[i-1][1])),'Grain sizes must increase and cumulative percent finer must rise from 0 to 100.')
+ let sand=interp(p.map(([d,f])=>[log(d),f]),log(2))/100
+ if(gravel&&p[0][0]<2){
+ ensure(sand<1,'Gravel transport requires material above 2 mm.')
+ p=[[2,0],...p.filter(a=>a[0]>2).map(([d,f])=>[d,(f-sand*100)/(1-sand)])]}
+ let bins=p.slice(1).map(([d,f],i)=>({d:sqrt(p[i][0]*d)/1000,f:(f-p[i][1])/100,label:p[i][0]+'–'+d+' mm'}))
+ let D=exp(sum(bins.map(b=>log(b.d)*b.f))),sd=sqrt(sum(bins.map(b=>Math.log2(b.d/D)**2*b.f)))
+ return {p,bins,D,sd,sand,d50:pct(p,50)/1000,d65:pct(p,65)/1000,d90:pct(p,90)/1000}
+}
+function geometry({xs,left,right}){
+ let a=xs[0][0],b=xs.at(-1)[0],dx=(b-a)/1000,z=xs.map(t=>t[1]),low=min(...z),height=max(...z)-low
+ ensure(height>0&&xs.every(([x],i)=>!i||x>xs[i-1][0])&&a<=left&&left<right&&right<=b,'Use increasing stations, distinct elevations and ordered channel limits within the survey.')
+ let cells=[],y=xs[0][1]
+ for(let i=1;i<=1000;i++){
+ let x=a+(i-.5)*dx,v=interp(xs,a+i*dx)
+ cells.push([x<left?1:x<=right?0:2,(v+y)/2-low,Math.hypot(dx,v-y)]);y=v}
+ let grid=[[0,0,0,0,0,0,0]],widths=[right-left,left-a,b-right]
+ for(let i=1;i<=50;i++){
+ let h=height*i/50,ar=[0,0,0],per=[0,0,0],row=[h]
+ for(let [j,u,l] of cells)if(h>u){ar[j]+=dx*(h-u);per[j]+=l}
+ ar.forEach((A,j)=>row.push(max(grid[i-1][2*j+1],A/per[j]||0),A))
+ grid.push(row)}
+ ensure(grid[50][2]>0,'No main-channel flow area.')
+ return {grid,height,at(h){
+ let r=[h]
+ for(let j=0;j<3;j++){
+ let k=1+j*2,m=grid[50],A=m[k+1]+(h-height)*widths[j]
+ if(h<=height)r.push(interp(grid,h,k),interp(grid,h,k+1))
+ else if(m[k+1])r.push(m[k]*A/m[k+1],A)
+ else r.push(0,0)}
+ return r}}
+}
+function hydraulics(c,rough,wil,two){
+ let {slope:S,width,n,nl,nr,geo}=c,nd=.04*rough**(1/6),adj=!two&&n>=nd
+ function at(h){
+ let [,r,A,l,al,b,ab]=geo?geo.at(h):[h,h,width*h,0,0,0,0]
+ let u=sqrt(g*r*S),v=adj?r**(2/3)*sqrt(S)/n:wil?8.1*u*(r/rough)**(1/6):2.5*u*max(0,log(11*r/rough))
+ let Q=A*v+sqrt(S)*(al*l**(2/3)/nl+ab*b**(2/3)/nr)
+ let star=u*(adj?(nd/n)**.75:1)
+ return {Q,h,r,A,star,tau:1000*star**2,base:(geo?A*S*star/R:width*star**3/R/g)*K}}
+ return q=>{if(q===0)return {...at(0),q,adj,nd};
+ let lo=0,hi=geo?geo.height*3:1
+ while(at(hi).Q<q&&hi<1e5)hi*=2
+ ensure(hi<1e5,'Flow exceeds the hydraulic solver range.')
+ let z
+ if(geo){
+ z=at(hi)
+ for(let i=0;i<90;i++){
+ let err=abs(z.Q-q)/q
+ if(z.Q===q)break
+ if(z.Q<q)lo=z.h;else hi=z.h
+ z=at((lo+hi)/2)
+ if(err<=.00001)break}
+ }if(!geo||abs(z.Q-q)>q*.01)for(let i=0;i<90;i++){
+ z=at((lo+hi)/2)
+ if(abs(z.Q-q)<q*1e-10)break
+ if(z.Q<q)lo=z.h;else hi=z.h}
+ ensure(z.A>0&&abs(z.Q-q)<q*.01,'Check channel geometry and flow.')
+ return {...z,q,adj,nd}}
+}
+function pkm(x){return x<=.95?.006518*x**32.978:x<=1.65?.0025*exp(14.2*(x-1)-9.28*(x-1)**2):11.2*(1-.822/x)**4.5}
+function pk(x){return x>.95?11.2*(1-.853/x)**4.5:.00242947*x**35.71387887}
+function gravel(x){return x>1?11.2*(1-.846/x)**4.5:.0025*x**14.2}
+function sandRate(x){return 11.2*max(0,1-.846/sqrt(x))**4.5}
+function fit(lo,hi,loss){
+ for(let k=0;k<6;k++){
+ let step=(hi-lo)/50,best=Infinity,center=lo
+ for(let i=0;i<=50;i++){let x=lo+i*step,e=loss(x);if(e<best){best=e;center=x}}
+ ensure(Number.isFinite(best),'Could not calibrate. Check samples.')
+ lo=max(lo,center-step);hi=min(hi,center+step)}
+ return (lo+hi)/2}
+function model(c,id){
+ let w=id==='wc',two=id==='two',p=id==='p90',bulk=id==='bulk',bak=id==='bak',surface=w||two||p
+ let a=grains(surface?c.surf:c.sub,p),{bins,D,sd,d50,d65,d90,sand}=a
+ let rough=p?2*d90:surface?2*d65:10.7*d50,solve=hydraulics(bak?{...c,n:0}:c,rough,w||two,two)
+ let ref=.0876,beta=.018,tg=c.tg,ts=c.ts,info=''
+ let law=bulk||bak&&c.law==='pkm'?pkm:pk
+ function predict(z){
+ let {star,base,tau}=z,sh=star**2/R/g,phi,loads
+ if(two){phi=tau/tg;loads=[base*sand*sandRate(tau/ts),base*(1-sand)*gravel(phi)]}
+ else if(w){
+ phi=sh/D/(.021+.015*exp(-20*sand))
+ loads=bins.map(({d,f})=>{let r=d/D,x=phi/r**(.67/(1+exp(1.5-r)))
+ return base*f*(x>1.35?14*(1-.894/sqrt(x))**4.5:.002*x**7.5)})}
+ else if(p){
+ phi=sh/D/.0386
+ let omega=1+sd/interp(cp,phi,2)*(interp(cp,phi)-1)
+ ensure(omega>0,'Parker sorting correction outside range.')
+ loads=bins.map(({d,f})=>{let x=omega*phi*(D/d)**.0951
+ return base*f*.00218*(x<=1?x**14.2:x<=1.59?exp(14.2*(x-1)-9.28*(x-1)**2):5474*(1-.853/x)**4.5)})}
+ else{phi=sh/d50/ref;loads=bulk?[base*pkm(phi)]:bins.map(({d,f})=>base*f*law(phi/(d/d50)**beta))}
+ let total=sum(loads)
+ ensure(Number.isFinite(total)&&Number.isFinite(phi),'Invalid transport rate. Check the inputs.')
+ return {...z,phi,loads,total}}
+ if((bak||two)&&c.auto){
+ let obs=c.samples.map(([q,L,f])=>({...solve(q),L,f}))
+ ensure(obs.length>=2&&obs.every(o=>o.L>0&&(two?o.f>=0&&o.f<=100:o.f>0)),'Enter at least two valid calibration samples.')
+ if(two){
+ function calib(isG){
+ let t=obs.map(o=>[o,o.L*(isG?o.f:100-o.f)/100]).filter(a=>a[1]>0),F=isG?1-sand:sand
+ ensure(t.length&&F>0,'Need sand and gravel in both surface and calibration data.')
+ return exp(fit(-12,14,x=>sum(t.map(([z,L])=>log(max(1e-100,z.base*F*(isG?gravel:sandRate)(z.tau/exp(x)))/L)**2))))}
+ tg=calib(true);ts=calib(false)
+ }else{
+ function fitRef(){ref=exp(fit(log(.0001),log(2),x=>{ref=exp(x);return sum(obs.map(o=>log(max(1e-100,predict(o).total)/o.L)**2))}))}
+ for(let i=0;i<6;i++){
+ fitRef();beta=fit(0,1,x=>{beta=x;return sum(obs.map(o=>{let t=predict(o),running=0
+ let dist=a.p.map(([d],i)=>[d,i?(running+=100*t.loads[i-1]/t.total):0])
+ return log(pct(dist,50)/o.f)**2}))})}
+ fitRef()}
+ }else if(bak){ref=c.ref;beta=c.beta}
+ if(bak)info='Reference Shields stress '+ref.toPrecision(5)+' · exponent '+beta.toPrecision(5)
+ if(two)info='Reference shear in Pa · gravel '+tg.toPrecision(5)+' · sand '+ts.toPrecision(5)
+ return {id,a,info,labels:bulk?['All sizes']:two?['Sand','Gravel']:bins.map(b=>b.label),rows:c.flows.map(q=>predict(solve(q)))}}
+// Read only saved cells in the BAGS Input sheet. No workbook code or external links are executed.
+async function excel(file){
+ ensure(file.size<12000000,'Workbook exceeds 12 MB.')
+ let buf=await file.arrayBuffer(),dv=new DataView(buf),u=i=>dv.getUint16(i,true),w=i=>dv.getUint32(i,true),dec=new TextDecoder(),entries=new Map()
+ let pos=buf.byteLength-22
+ while(pos>=0&&w(pos)!==0x06054b50)pos--
+ ensure(pos>=0,'Select an unencrypted BAGS .xlsm workbook.')
+ let n=u(pos+10),k=w(pos+16)
+ for(let j=0;j<n;j++){
+ ensure(w(k)===0x02014b50,'Invalid ZIP directory.')
+ let len=u(k+28),path=dec.decode(buf.slice(k+46,k+46+len))
+ entries.set(path,[w(k+42),w(k+20),u(k+10)])
+ k+=46+len+u(k+30)+u(k+32)}
+ async function xml(path){
+ ensure(entries.has(path),'Missing workbook component '+path)
+ let [off,len,method]=entries.get(path),start=off+30+u(off+26)+u(off+28)
+ let raw=new Blob([buf.slice(start,start+len)]).stream()
+ if(method===8)raw=raw.pipeThrough(new DecompressionStream('deflate-raw'))
+ let chunks=[],size=0,reader=raw.getReader()
+ while(true){let {value,done}=await reader.read();if(done)break;size+=value.length;ensure(size<10000000,'Worksheet is too large.');chunks.push(value)}
+ let doc=new DOMParser().parseFromString(await new Blob(chunks).text(),'application/xml')
+ ensure(!doc.querySelector('parsererror'),'Could not parse workbook XML.')
+ return doc}
+ let wb=await xml('xl/workbook.xml'),sheet=wb.querySelector('sheet[name="Input"]')
+ ensure(sheet,'This workbook has no BAGS Input sheet.')
+ let rel=await xml('xl/_rels/workbook.xml.rels'),target=[...rel.getElementsByTagName('Relationship')].find(e=>e.getAttribute('Id')===sheet.getAttribute('r:id'))?.getAttribute('Target')
+ ensure(target,'Input worksheet not found.')
+ let strings=entries.has('xl/sharedStrings.xml')?[...(await xml('xl/sharedStrings.xml')).querySelectorAll('si')].map(e=>e.textContent):[]
+ let cells=await xml(target.startsWith('/')?target.slice(1):'xl/'+target),data=Object.create(null)
+ for(let el of cells.querySelectorAll('c')){
+ let val=el.querySelector('v')?.textContent,type=el.getAttribute('t')
+ if(val!=null)data[el.getAttribute('r')]=type==='s'?strings[+val]:type==='b'?val==='1':Number(val)}
+ let a=data
+ ensure(['Width','XS'].includes(a.A1)&&a.B5>0,'Expected a saved BAGS 2008 project with slope and channel data.')
+ let inp={...example.inputs,geom:a.A1==='XS'?'xs':'width',slope:a.B5,second:'off',surf:'',sub:'',xs:'',duration:'',qone:'',qmin:'',qmax:'',width:'',record:''}
+ let table=(x,y)=>{let t=[];for(let j=1;j<=2000&&Number.isFinite(a[x+j])&&Number.isFinite(a[y+j]);j++)t.push(a[x+j]+' '+a[y+j]);return t.join('\n')}
+ inp.surf=table('E','F');inp.sub=table('G','H')
+ if(a.A1==='XS'){inp.xs=table('C','D');if(a.A2==='Yes'){inp.left=a.A4;inp.nl=a.A3}if(a.B2==='Yes'){inp.right=a.B4;inp.nr=a.B3}}
+ else inp.width=a.B1
+ let chosen=[['wc','A10',20],['p90','B8',17],['bulk','B9',18],['pk','A8',19],['two','B10'],['bak','B11']].filter(r=>a[r[1]]===true)
+ ensure(chosen.length,'No selected equation found in the Input sheet.')
+ let [m,,row]=chosen[0];inp.method=m;inp.n=a['A'+row]?a['B'+row]:''
+ if(m==='bak'){inp.law=a.A14==='PK'?'pk':'pkm';let r=inp.law==='pk'?15:16;inp.ref=a['A'+r]??'';inp.beta=a['B'+r]??''}
+ if(m==='two'){inp.tg='';inp.ts=''}
+ if(a.A6==='(A)'){inp.flow='one';inp.qone=a.P1}
+ else if(a.A6==='(B)'){inp.qmin=a.P1;inp.qmax=a.P26}
+ else {inp.flow='duration';inp.duration=table('P','Q')}
+ for(let k in inp)inp[k]=String(inp[k]??'')
+ restore({format:'BAGS-web-1',inputs:inp,index:inp.flow==='one'?0:19})
+ badge.textContent='Workbook inputs'
+ $('importNote').textContent='Imported saved metric inputs and '+names[m]+'. Check the units and channel limits.'+(chosen.length>1?' Only the first selected equation was loaded.':'')+' Calibration samples and previous outputs are excluded.'
+}
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),show=(id,ok)=>$(id).hidden=!ok
+const icons={guide:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3l-1 1v1M12 17h.1',open:'M2 19V5h7l3 3h9v3M2 20l3-9h18l-3 9z',save:'M12 3v13m-5-5 5 5 5-5M3 15v6h18v-6',reset:'M3 10a9 9 0 1 1 1 7M3 4v6h6',water:'M2 7q5-4 10 0t10 0M2 13q5-4 10 0t10 0M2 19q5-4 10 0t10 0',flow:'M2 6h17l-3-3m3 3-3 3M2 13h20m-4-4 4 4-4 4M2 20h12',settings:'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4v4m8 2v4m-8 2v4'}
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+icons[el.dataset.icon]+'"/></svg>'))
+const names={wc:'Wilcock & Crowe (2003)',p90:'Parker (1990)',pk:'Parker & Klingeman (1982)',bulk:'Parker, Klingeman & McLean (1982)',two:'Wilcock (2001)',bak:'Bakke et al. (1999)'}
+second.add(new Option('None','off'))
+for(let [key,name] of Object.entries(names)){method.add(new Option(name,key));second.add(new Option(name,key))}
+second.value='p90'
+const fields=[...panel.querySelectorAll('input,select,textarea'),metric,scale]
+const snapshot=()=>({format:'BAGS-web-1',inputs:Object.fromEntries(fields.map(e=>[e.id,e.value])),index:+cursor.value})
+const example=snapshot(),colors=['#097c77','#d37831']
+let c,models=[],tab=0,unit='m',factor=1,qu='m³/s'
+const fmt=x=>x===0?'0':abs(x)<.001||abs(x)>=1e6?x.toExponential(2):String(+x.toPrecision(4))
+const plus=(id,allowZero=false)=>{let x=Number(v(id));ensure(v(id)&&isFinite(x)&&(allowZero?x>=0:x>0),'Check '+$(id).closest('label').firstChild.textContent.trim()+' — enter a valid '+(allowZero?'nonnegative':'positive')+' number.');return x}
+function parse(id,n=2){
+ let p=v(id).split(/\n/).filter(x=>x.trim()).map(x=>(x.includes(',')?x.split(','):x.trim().split(/\s+/)).map(s=>s.trim()?Number(s):NaN))
+ ensure(p.length&&p.length<=(id==='record'?50000:2000)&&p.every(r=>r.length===n&&r.every(Number.isFinite)),'Check '+id+' data. Enter '+n+' numbers on each row, up to 2,000 rows or 50,000 daily flows.')
+ return p}
+function convert(){
+ let mult=factor/(units.value==='m'?1:.3048),change={}
+ try{
+ for(let id of ['width','left','right','qone','qmin','qmax'])if(v(id)){ensure(isFinite(+v(id)),'Correct invalid entries before converting.');change[id]=+(+v(id)*mult**(id.startsWith('q')?3:1)).toPrecision(11)}
+ for(let id of ['xs','duration','samples','record'])if(v(id))change[id]=parse(id,id==='samples'?3:id==='record'?1:2).map(r=>r.map((x,j)=>+(x*(id==='xs'?mult:j===0?mult**3:1)).toPrecision(11)).join(' ')).join('\n')
+ for(let [k,x] of Object.entries(change))$(k).value=x
+ }catch(e){units.value=unit;alert(e.message)}}
+function run(index=+cursor.value){
+ try{
+ unit=v('units');factor=unit==='m'?1:.3048;qu=unit+'³/s'
+ document.querySelectorAll('.len').forEach(e=>e.textContent=unit);document.querySelectorAll('.q').forEach(e=>e.textContent=qu)
+ let ids=[method.value],xs=v('geom')==='xs',flow=v('flow'),auto=v('mode')==='fit'
+ for(let o of second.options)o.disabled=o.value===method.value||(['bak','two'].includes(method.value)&&['bak','two'].includes(o.value))
+ if(second.selectedOptions[0].disabled)second.value='off'
+ if(second.value!=='off')ids.push(second.value)
+ let bak=ids.includes('bak'),two=ids.includes('two'),surface=ids.some(i=>['wc','p90','two'].includes(i)),sub=ids.some(i=>['bak','pk','bulk'].includes(i))
+ for(let [key,val] of Object.entries({cal:bak||two,bakparams:bak,params:!auto,twoParams:two&&!auto,observations:auto,survey:xs,widthBox:!xs,rangeBox:flow==='range',oneBox:flow==='one',durBox:flow==='duration',recBox:flow==='record',surfBox:surface,subBox:sub,subTip:sub}))show(key,val)
+ obsLabel.textContent='Flow, load, '+(two?'gravel (%)':'load D50 (mm)')
+ c={slope:plus('slope'),n:v('n')&&!ids.every(i=>i==='two')?plus('n'):0,nl:xs?plus('nl'):.08,nr:xs?plus('nr'):.08,auto,law:v('law')}
+ ensure(c.slope<1&&c.n<1&&c.nl<1&&c.nr<1,'Use slope and roughness coefficients below 1.')
+ if(xs){
+ c.xs=parse('xs').map(r=>r.map(x=>x*factor))
+ c.left=v('left')?Number(v('left'))*factor:c.xs[0][0];c.right=v('right')?Number(v('right'))*factor:c.xs.at(-1)[0];c.geo=geometry(c)
+ }else c.width=plus('width')*factor
+ for(let id of ['surf','sub'])if(id==='surf'?surface:sub){
+ let t=parse(id);if(t[0][0]>t.at(-1)[0])t.reverse();ensure(t.length<=101,'Use up to 100 grain classes.');c[id]=t}
+ if(auto&&(bak||two)){c.samples=parse('samples',3).map(([q,l,f])=>[q*factor**3,l,f]);ensure(c.samples.length<=200&&c.samples.every(r=>r[0]>0),'Enter up to 200 samples with positive flow.')}
+ else if(bak){c.ref=plus('ref');c.beta=plus('beta',true)}
+ else if(two){c.ts=plus('ts');c.tg=plus('tg')}
+ if(flow==='one')c.flows=[plus('qone')]
+ if(flow==='range'){let l=plus('qmin'),h=plus('qmax');ensure(h>l,'Maximum flow must exceed minimum flow.');c.flows=Array.from({length:26},(_,i)=>l*(h/l)**(i/25))}
+ if(flow==='record'||flow==='duration')c.prob=[100,90,80,70,60,50,45,40,35,30,25,20,15,10,9,8,7,6,5,4,3,2,1,.5,.1,0]
+ if(flow==='record'){
+ let data=parse('record',1).flat().sort((a,b)=>a-b)
+ ensure(data.length>1&&data[0]>=0&&data.at(-1)>0,'Enter at least two daily flows, including positive discharge.')
+ c.short=data.length<365
+ c.flows=c.prob.map(p=>data[max(0,min(data.length-1,Math.floor((1-p/100)*(data.length+1))-1))])}
+ if(flow==='duration'){
+ let t=parse('duration');ensure(t.length>1&&t.length<=366&&t[0][1]===100&&t.at(-1)[1]===0&&t.every(([q,p],i)=>q>=0&&(!i||q>=t[i-1][0]&&p<t[i-1][1])),'Enter up to 366 increasing flows and decreasing exceedance from 100% to 0%.')
+ let curve=t.map(([x,y])=>[y,x]).reverse();c.flows=c.prob.map(p=>interp(curve,p))}
+ c.flows=c.flows.map(x=>x*factor**3)
+ models=ids.map(id=>model(c,id))
+ cursor.max=c.flows.length-1;cursor.value=min(index,+cursor.max);cursor.disabled=c.flows.length===1
+ results.hidden=false;exporter.disabled=false;$('error').textContent=''
+ warnings.textContent=[...(bak||two?[auto?'Fitted parameters are estimates. Check against field measurements.':'Use site-specific calibration parameters. The example values are illustrative.']:[]),...(c.geo&&models.some(m=>m.rows.some(z=>z.h>c.geo.height))?['Some depths exceed the surveyed elevation range. BAGS extrapolates with constant wetted perimeter.']:[]),...(c.sub&&c.sub[0][0]<2?['Substrate includes material finer than 2 mm. Verify the gravel distribution.']:[])].join(' ')
+ diagnostic.innerHTML=models.map(m=>{let a=m.rows[0],avg=c.prob?sum(m.rows.slice(1).map((r,i)=>(r.total+m.rows[i].total)*(c.prob[i]-c.prob[i+1])/200)):null
+ return '<b>'+names[m.id]+'</b> · '+(a.adj?'Manning correction applied':m.id==='bak'?'Bakke grain resistance':m.id==='two'?'Manning–Strickler':c.n?'Entered n below grain n of '+fmt(a.nd)+' · using grain resistance':'Grain resistance')+(m.info?' · '+m.info:'')+(c.prob?' · Mean '+fmt(avg)+' kg/min'+(c.short?' · Short record, no annual estimate':' · '+fmt(avg*525.6)+' t/year'):'')}).join('<br>')
+ update()
+ }catch(e){models=[];results.hidden=true;exporter.disabled=true;$('error').textContent=e.message}}
+function update(){
+ if(!models.length)return
+ let i=+cursor.value,z=models[0].rows[i]
+ level.textContent=fmt(z.q/factor**3)+' '+qu
+ metrics.innerHTML=[['Bedload rate',z.total,'kg/min'],['Water depth',z.h/factor,unit],['Shear stress',z.tau,'Pa'],['Transport stage',z.phi,'φ']].map(([s,x,u])=>'<section>'+s+'<strong>'+fmt(x)+' <small>'+u+'</small></strong></section>').join('')
+ let key=metric.value,label={total:'Bedload (kg/min)',tau:'Shear stress (Pa)',phi:'Transport stage (φ)',h:'Water depth ('+unit+')'}[key]
+ chartTitle.textContent=key==='total'?'Bedload rating curve':label.split(' (')[0]+' vs. discharge'
+ legend.innerHTML=models.map((m,j)=>'<span><i style="border-color:'+colors[j]+'"></i>'+names[m.id]+' · '+fmt(m.rows[i][key]/(key==='h'?factor:1))+'</span>').join('')
+ chart.innerHTML=plot(models.map(m=>m.rows.map(r=>[r.q/factor**3,r[key]/(key==='h'?factor:1)])),'Discharge ('+qu+')',label,scale.value==='log',i)
+ showTab(tab)}
+function plot(series,xlabel,ylabel,lg=false,active=-1){
+ let data=series.flat().filter(([x,y])=>!lg||x>0&&y>0)
+ if(!data.length)return '<p class=pad>No positive rates. Select linear scale.</p>'
+ const trans=x=>lg?Math.log10(x):x,inv=x=>lg?10**x:x
+ let X=data.map(a=>trans(a[0])),Y=data.map(a=>trans(a[1])),a=min(...X),b=max(...X),l=min(...Y),h=max(...Y)
+ if(!lg){l=min(0,l);a=min(0,a)}
+ if(b===a){a-=.5;b+=.5}if(h===l){h+=1;if(lg)l--}
+ if(!lg){let base=10**Math.floor(Math.log10((h-l)/5));h=l+Math.ceil((h-l)/base)*base}
+ let x=u=>95+670*(trans(u)-a)/(b-a),y=u=>258-232*(trans(u)-l)/(h-l)
+ let s='<svg viewBox="0 0 800 316" role="img" aria-label="'+ylabel+' versus '+xlabel+'" font-size="12" fill="#536b7a" text-anchor="middle"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#168e85" stop-opacity=".2"/><stop offset="1" stop-color="#168e85" stop-opacity=".015"/></linearGradient></defs>'
+ for(let i=0;i<=5;i++){
+ let u=95+i*134,t=258-i*46.4
+ s+='<path stroke="#e0e7eb" stroke-dasharray="3 4" d="M'+u+' 26V258M95 '+t+'H765"/><text x="'+u+'" y="279">'+fmt(inv(a+(b-a)*i/5))+'</text><text text-anchor="end" x="84" y="'+(t+4)+'">'+fmt(inv(l+(h-l)*i/5))+'</text>'}
+ series.forEach((arr,j)=>{
+ let pts=arr.map(([u,v],i)=>[u,v,i]).filter(([u,v])=>!lg||u>0&&v>0)
+ if(!pts.length)return
+ let path=pts.map(([u,v])=>x(u)+','+y(v)).join(' ')
+ if(!j)s+='<polygon fill="url(#wash)" points="'+x(pts[0][0])+',258 '+path+' '+x(pts.at(-1)[0])+',258"/>'
+ s+='<polyline fill="none" stroke="'+colors[j]+'" stroke-linejoin="round" stroke-width="2.8" points="'+path+'"/>'
+ for(let [u,v,i] of pts){
+ let selected=i===active
+ if(selected&&!j)s+='<path stroke="#507589" stroke-dasharray="5 4" d="M'+x(u)+' 26V258"/>'
+ if(pts.length<60||selected)s+='<circle '+(active>=0?'data-i="'+i+'"':'')+' cx="'+x(u)+'" cy="'+y(v)+'" r="'+(selected?6:3)+'" stroke="'+(selected?'white':colors[j])+'" stroke-width="2" fill="'+(selected?colors[j]:'white')+'"><title>BAGS Web — An Independent Browser-Based Adaptation</title></circle>'}})
+ return s+'<text x="430" y="307">'+xlabel+'</text><text transform="translate(17 142)rotate(-90)">'+ylabel+'</text></svg>'}
+function tableHtml(headers,rows,interactive=false){
+ return '<div class=scroll><table><thead><tr>'+headers.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr '+(interactive?'data-i="'+i+'" class="'+(i===+cursor.value?'selected':'')+'"':'')+'>'+r.map(x=>'<td>'+(typeof x==='number'?fmt(x):x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function showTab(i){
+ tab=i;document.querySelectorAll('.tabs button').forEach((e,j)=>e.classList.toggle('active',i===j))
+ let m=models[0],r=m.rows[+cursor.value],a=m.a,html='',scroll=detail.querySelector('.scroll')?.scrollTop||0
+ if(i===0)html=tableHtml(['Flow ('+qu+')',...(c.prob?['Exceed. %']:[]),'Load (kg/min)',...(models[1]?['Comparison (kg/min)']:[]),'Depth ('+unit+')','Shear (Pa)','Stage φ'],m.rows.map((z,j)=>[z.q/factor**3,...(c.prob?[c.prob[j]]:[]),z.total,...(models[1]?[models[1].rows[j].total]:[]),z.h/factor,z.tau,z.phi]),true)
+ if(i===1)html=tableHtml(['Size class','Load (kg/min)','Share (%)','Distribution'],m.labels.map((l,j)=>{let p=r.total?r.loads[j]/r.total*100:0;return [l,r.loads[j],p,'<span class=bar style="width:'+p+'%"></span>']}))
+ if(i===2)html='<p class=pad>'+names[m.id]+' · D50 '+fmt(a.d50*1000)+' mm · D65 '+fmt(a.d65*1000)+' mm · D90 '+fmt(a.d90*1000)+' mm · Geometric mean '+fmt(a.D*1000)+' mm</p><div class=chart>'+plot([a.p],'Grain size (mm)','Percent finer')+'</div>'
+ if(i===3)html=(c.geo?'<div class=chart>'+plot([c.xs.map(([x,y])=>[x/factor,y/factor])],'Station ('+unit+')','Elevation ('+unit+')')+'</div>':'')+tableHtml(['Flow ('+qu+')','Depth ('+unit+')','Radius ('+unit+')','Area ('+unit+'²)','Shear velocity (m/s)'],m.rows.map(z=>[z.q/factor**3,z.h/factor,z.r/factor,z.A/factor**2,z.star]),true)
+ detail.innerHTML=html;if(detail.querySelector('.scroll'))detail.querySelector('.scroll').scrollTop=scroll}
+function download(name,data){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function save(){download('bags-project.json',JSON.stringify(snapshot(),null,2))}
+function csv(){
+ let rows=[['Flow '+qu,'Exceedance %',...models.flatMap(m=>['Total kg/min','Depth '+unit,'Radius '+unit,'Area '+unit+'^2','Stress Pa','Stage','Load m3/s',...m.labels.map(l=>l+' kg/min')].map(s=>'"'+names[m.id]+' '+s+'"'))]]
+ c.flows.forEach((q,i)=>rows.push([q/factor**3,c.prob?.[i]??'',...models.flatMap(m=>{let z=m.rows[i];return [z.total,z.h/factor,z.r/factor,z.A/factor**2,z.tau,z.phi,z.total/K,...z.loads]})]))
+ download('bags-rates.csv','\ufeff'+rows.join('\r\n'))}
+function restore(p){
+ ensure(p.format==='BAGS-web-1'&&Number.isInteger(p.index)&&fields.every(e=>typeof p.inputs[e.id]==='string'&&(!e.options||[...e.options].some(o=>o.value===p.inputs[e.id]))),'Choose a project JSON saved by this app.')
+ $('importNote').textContent='';fields.forEach(e=>e.value=p.inputs[e.id]);badge.textContent=p===example?'Example data':'Saved project';tab=0;run(p.index)}
+function resetAll(){if(confirm('Replace the current settings with the example?'))restore(example)}
+loadfile.onchange=async()=>{let f=loadfile.files[0];loadfile.value='';if(f)try{if(/\.xlsm$/i.test(f.name))return await excel(f);ensure(f.size<1000000,'Project file too large');restore(JSON.parse(await f.text()))}catch(e){alert(e.message)}}
+panel.onchange=e=>{if(e.target===units)convert();badge.textContent='Edited inputs';run(e.target===flow?19:+cursor.value)}
+cursor.oninput=metric.onchange=scale.onchange=update
+document.querySelectorAll('.tabs button').forEach((e,i)=>e.onclick=()=>showTab(i))
+results.addEventListener('click',e=>{let row=e.target.closest('[data-i]');if(row){cursor.value=row.dataset.i;update()}})
+if(location.pathname==="/bags/"&&location.hostname.endsWith("preview.chatgpt.site"))offline.hidden=false
+run()
+</script></html>
