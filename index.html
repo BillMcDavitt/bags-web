@@ -29,7 +29,12 @@ button,select{border-radius:8px;font-family:inherit}
 .template{display:block;font-weight:650;color:#056860;margin:10px 0 4px;text-underline-offset:3px}
 </style>
 <header><div class=row><div class=logo><svg width="41" height="40" viewBox="0 0 44 40"><path stroke="#82d6c8" stroke-width="3" fill="none" stroke-linecap="round" d="M3 9Q11 2 21 8T41 7M3 17Q11 10 21 16T41 15"/><g fill="#edb16c"><ellipse cx="10" cy="27" rx="8" ry="4" transform="rotate(-15 10 27)"/><ellipse cx="23" cy="32" rx="6" ry="4"/><ellipse cx="35" cy="25" rx="7" ry="4" transform="rotate(14 35 25)"/></g></svg>BAGS Web<span>Bedload Assessment in Gravel-bedded Streams</span></div><nav><a id="offline" href="/bags-download" download="BAGS.html" style="color:white;font-size:13px;margin-right:6px" hidden>Download for Windows</a><button onclick="credits.showModal();credits.scrollTop=0">About &amp; Attribution</button><button data-icon="guide" onclick="guide.showModal()">Guide</button><button data-icon="open" onclick="loadfile.click()">Open file</button><button data-icon="save" onclick="save()">Save project</button></nav></div></header>
-<dialog id=inputs><div class=row><h2>Data inputs</h2><button onclick="inputs.close()">Close</button></div><a class="template" href="BAGS-input.xlsm" download>↓ Download input template (.xlsm)</a><p>Choose your equation in Input B3, replace the synthetic data and save. Use Open file to load your workbook. No macros are required.</p><ul><li>Select metric (m, m³/s) or US customary (ft, ft³/s). Enter reach slope as a ratio, bankfull width or a survey, and a single discharge or range. Check Inputs for your selection for the grain data and calibration your models require.</li><li>Paste separate numeric CSV tables into the matching fields without headers. Open file accepts the metric template, a BAGS 2008 XLSM workbook or a saved JSON project.</li><li>Survey — station, elevation in the selected length units.</li><li>Surface or substrate — grain size (mm), cumulative percent finer (0–100). Use separate distributions.</li><li>Flow duration — increasing discharge, decreasing exceedance (%) from 100 to 0. For daily records enter one discharge per line without dates.</li><li>Calibration — discharge, total load (kg/min), then gravel percentage for two-fraction or load D50 (mm) for Bakke. Supply at least two observations when fitting.</li></ul><b>Surface grain distribution example</b><pre>0.5,0
+<dialog id="sheetChoice" aria-labelledby="sheetTitle">
+<h2 id="sheetTitle">Choose the filled worksheet</h2>
+<p>The tabs are independent. The other tab may still contain example data.</p>
+<form method="dialog"><nav><button value="Metric">Metric · m, mm, m³/s, kg/min</button>
+<button value="English">English · ft, in, ft³/s, lb/min</button><button value="">Cancel</button></nav></form></dialog>
+<dialog id=inputs><div class=row><h2>Data inputs</h2><button onclick="inputs.close()">Close</button></div><a class="template" href="BAGS-input.xlsm" download>↓ Download input template (.xlsm)</a><p>Fill either Metric or English. Choose your equation in B3, replace the synthetic data and save. Choose Open file and select the same tab. English uses feet, inches, ft³/s and lb/min. Grain sizes and loads convert to mm and kg/min on import. No macros are required.</p><ul><li>Select metric (m, m³/s) or US customary (ft, ft³/s). Enter reach slope as a ratio, bankfull width or a survey, and a single discharge or range. Check Inputs for your selection for the grain data and calibration your models require.</li><li>Paste separate numeric CSV tables into the matching fields without headers. Open file accepts the Metric or English template, a BAGS 2008 XLSM workbook or a saved JSON project.</li><li>Survey — station, elevation in the selected length units.</li><li>Surface or substrate — grain size (mm), cumulative percent finer (0–100). Use separate distributions.</li><li>Flow duration — increasing discharge, decreasing exceedance (%) from 100 to 0. For daily records enter one discharge per line without dates.</li><li>Calibration — discharge, total load (kg/min), then gravel percentage for two-fraction or load D50 (mm) for Bakke. Supply at least two observations when fitting.</li></ul><b>Surface grain distribution example</b><pre>0.5,0
 1,4
 2,12
 4,17
@@ -120,7 +125,7 @@ button,select{border-radius:8px;font-family:inherit}
 <p><b>Calibrated methods.</b> Wilcock (2001) separates sand and gravel. Bakke et al. (1999) fits a reference stress and hiding exponent. Supply site parameters or at least two measured samples. The starting parameters are illustrative. Fitting minimizes squared log errors with a bounded numerical search. It can differ from Excel. Fit the calibrated models separately.</p>
 <p><b>Hydraulics.</b> The width option assumes a wide channel. Cross sections use 1,000 strips and 50 depth steps. Floodplain conveyance contributes to flow, with transport in the main channel only. Depth is measured from the lowest bed point. Manning correction applies when n is at least the grain value, except for Wilcock (2001). Grain sizes always use mm, loads kg/min and stress Pa.</p>
 <p><b>Flow duration.</b> Enter increasing flows with exceedance decreasing from 100 to 0%. BAGS samples 26 exceedance levels. Annual mass uses trapezoidal integration and a 365-day year. For Wilcock (2001), transport stage refers to gravel. Log plots omit zero rates.</p>
-<p><b>Files.</b> Paste numeric data with commas, spaces or tabs. Open file reads the metric template, a saved BAGS 2008 .xlsm Input sheet or a project JSON from Save project. For legacy workbooks it uses the first selected model and metric inputs. Check site parameters before use. Enter calibration samples separately for legacy workbooks. CSV and Excel downloads include all flows and fractional loads. Excel macros do not run. Data stays in this browser unless you save it.</p>
+<p><b>Files.</b> Paste numeric data with commas, spaces or tabs. Open file reads the Metric or English template, a saved BAGS 2008 .xlsm Input sheet or a project JSON from Save project. For legacy workbooks it uses the first selected model and metric inputs. Check site parameters before use. Enter calibration samples separately for legacy workbooks. CSV and Excel downloads include all flows and fractional loads. Excel macros do not run. Data stays in this browser unless you save it.</p>
 <p><b>Source and limitations.</b> Based on the public-domain government program BAGS, November 2008 Update 01, from the <a href="https://www.fs.usda.gov/biology/nsaec/products-tools.html" target="_blank" rel="noopener">USDA Forest Service</a>. Independent adaptation, supplied as is without warranty. Only the Wilcock &amp; Crowe implementation has been checked against one saved workbook run. Other methods and calibration remain unverified. Users are responsible for suitability and accuracy.</p><p><button onclick="guide.close();print()">Print analysis</button></p></dialog>
 <script>
 const cp=[[1e-05, 1.011, 0.8157], [0.7639, 1.011, 0.8157], [0.8601, 1.01, 0.8182], [0.9096, 1.008, 0.8233], [0.9615, 1.004, 0.8333], [1, 0.9997, 0.8439], [1.055, 0.9903, 0.8621], [1.108, 0.9789, 0.8825], [1.197, 0.9567, 0.9214], [1.302, 0.9273, 0.9723], [1.407, 0.8964, 1.025], [1.529, 0.8604, 1.083], [1.641, 0.8287, 1.13], [1.702, 0.8123, 1.153], [1.832, 0.7796, 1.196], [1.937, 0.7554, 1.225], [2.044, 0.7326, 1.25], [2.261, 0.6928, 1.287], [2.499, 0.6585, 1.313], [2.732, 0.6345, 1.333], [2.993, 0.615, 1.352], [3.477, 0.5877, 1.38], [4.075, 0.564, 1.403], [4.469, 0.5523, 1.414], [5.016, 0.5395, 1.426], [6.158, 0.5209, 1.444], [7.821, 0.5045, 1.458], [10.06, 0.4917, 1.469], [14.38, 0.479, 1.48], [19.97, 0.4712, 1.486], [25.79, 0.4668, 1.49], [38.57, 0.462, 1.493], [68.74, 0.4578, 1.497], [91.95, 0.4564, 1.498], [231.2, 0.4541, 1.499], [2320, 0.4527, 1.5]];
@@ -249,10 +254,17 @@ function model(c,id){
  if(two)info='Reference shear in Pa · gravel '+tg.toPrecision(5)+' · sand '+ts.toPrecision(5)
  return {id,a,info,labels:bulk?['All sizes']:two?['Sand','Gravel']:bins.map(b=>b.label),rows:c.flows.map(q=>predict(solve(q)))}}
 // Read only saved cells in the BAGS Input sheet. No workbook code or external links are executed.
-// Metric BAGS Web template. Read only the tables used by the selected equation.
-function importTemplate(a){
+// BAGS Web template. Read only the tables used by the selected equation.
+function converted(value,multiplier){
+ // Remove Excel conversion noise at wet/dry boundaries and grain-size cutoffs.
+ return multiplier===1?value:Number((value*multiplier).toPrecision(13))
+}
+function importTemplate(a,tab='Metric'){
+ const english=tab==='English'
+ // The app uses the selected units for geometry and flow, but always mm and kg/min.
+ const scale=english?{E:25.4,G:25.4,L:25.4,J:0.45359237}:{}
  const method=Object.keys(names).find(k=>names[k]===a.B3)
- ensure(method,'Choose an equation from the list in Input B3.')
+ ensure(method,'Choose an equation from the list in B3.')
  const surface=['wc','p90','two'].includes(method),fit=['two','bak'].includes(method)
  function table(columns,label,limit){
   const rows=[]
@@ -266,14 +278,14 @@ function importTemplate(a){
   for(let i=0;i<rows.length;i++){
    rows[i]=[...columns].map(col=>{
     const cell=col+(10+i)
-    ensure(Number.isFinite(a[cell]),'Check '+label+' in Input '+cell+'. Enter consecutive numeric rows.')
-    return a[cell]
+    ensure(Number.isFinite(a[cell]),'Check '+label+' in '+tab+' '+cell+'. Enter consecutive numeric rows.')
+    return converted(a[cell],scale[col]??1)
    }).join(' ')
   }
   return rows.join('\n')
  }
  const one=a.B5!=null
- const inputs={...example.inputs,method,second:'off',units:'m',geom:'xs',left:'',right:'',
+ const inputs={...example.inputs,method,second:'off',units:english?'ft':'m',geom:'xs',left:'',right:'',
   slope:String(a.B4??''),n:String(a.B6??''),xs:table('AB','survey points',2000),
   flow:one?'one':'duration',qone:String(a.B5??''),duration:one?'':table('CD','flow duration',366),
   surf:surface?table('EF','surface grains',101):'',sub:surface?'':table('GH','substrate grains',101),
@@ -281,7 +293,7 @@ function importTemplate(a){
   tg:'',ts:'',ref:'',beta:''}
  restore({format:'BAGS-web-1',inputs,index:one?0:19})
  badge.textContent='Workbook inputs'
- $('importNote').textContent='Metric template · '+names[method]+'. Check that all example values have been replaced.'
+ $('importNote').textContent=tab+' template · '+names[method]+(english?' · Grain sizes shown in mm and loads in kg/min':'')+'. Check that all example values have been replaced.'
 }
 async function excel(file){
  ensure(file.size<12000000,'Workbook exceeds 12 MB.')
@@ -306,7 +318,18 @@ async function excel(file){
  ensure(!doc.querySelector('parsererror'),'Could not parse workbook XML.')
  return doc}
  let wb=await xml('xl/workbook.xml'),sheet=wb.querySelector('sheet[name="Input"]')
- ensure(sheet,'This workbook has no BAGS Input sheet.')
+ let tab
+ if(wb.querySelector('sheet[name="Metric"]')&&wb.querySelector('sheet[name="English"]')){
+  const dialog=$('sheetChoice')
+  dialog.returnValue=''
+  tab=await new Promise(resolve=>{
+   dialog.addEventListener('close',()=>resolve(dialog.returnValue),{once:true})
+   dialog.showModal()
+  })
+  if(!tab)return
+  sheet=wb.querySelector('sheet[name="'+tab+'"]')
+ }
+ ensure(sheet,'Choose a BAGS template or a BAGS 2008 workbook with an Input sheet.')
  let rel=await xml('xl/_rels/workbook.xml.rels'),target=[...rel.getElementsByTagName('Relationship')].find(e=>e.getAttribute('Id')===sheet.getAttribute('r:id'))?.getAttribute('Target')
  ensure(target,'Input worksheet not found.')
  let strings=entries.has('xl/sharedStrings.xml')?[...(await xml('xl/sharedStrings.xml')).querySelectorAll('si')].map(e=>e.textContent):[]
@@ -316,6 +339,10 @@ async function excel(file){
  if(type==='inlineStr'){data[el.getAttribute('r')]=el.querySelector('is')?.textContent;continue}
  if(val!=null&&val!=='')data[el.getAttribute('r')]=type==='s'?strings[+val]:type==='b'?val==='1':type==='str'?val:type==='e'?NaN:Number(val)}
  let a=data
+ if(tab){
+  ensure(a.A1==='BAGS Web   /   '+tab+' inputs','Check the '+tab+' worksheet heading and layout.')
+  return importTemplate(a,tab)
+ }
  if(a.A1==='BAGS Web   /   Metric inputs')return importTemplate(a)
  ensure(['Width','XS'].includes(a.A1)&&a.B5>0,'Expected a saved BAGS 2008 project with slope and channel data.')
  let inp={...example.inputs,geom:a.A1==='XS'?'xs':'width',slope:a.B5,second:'off',surf:'',sub:'',xs:'',duration:'',qone:'',qmin:'',qmax:'',width:'',record:''}
@@ -394,12 +421,12 @@ function run(index=+cursor.value){
  c={slope:plus('slope'),n:v('n')&&!ids.every(i=>i==='two')?plus('n'):0,nl:xs?plus('nl'):.08,nr:xs?plus('nr'):.08,auto,law:v('law')}
  ensure(c.slope<1&&c.n<1&&c.nl<1&&c.nr<1,'Use slope and roughness coefficients below 1.')
  if(xs){
- c.xs=parse('xs').map(r=>r.map(x=>x*factor))
- c.left=v('left')?Number(v('left'))*factor:c.xs[0][0];c.right=v('right')?Number(v('right'))*factor:c.xs.at(-1)[0];c.geo=geometry(c)
+ c.xs=parse('xs').map(r=>r.map(x=>converted(x,factor)))
+ c.left=v('left')?converted(Number(v('left')),factor):c.xs[0][0];c.right=v('right')?converted(Number(v('right')),factor):c.xs.at(-1)[0];c.geo=geometry(c)
  }else c.width=plus('width')*factor
  for(let id of ['surf','sub'])if(id==='surf'?surface:sub){
  let t=parse(id);if(t[0][0]>t.at(-1)[0])t.reverse();ensure(t.length<=101,'Use up to 100 grain classes.');c[id]=t}
- if(auto&&(bak||two)){c.samples=parse('samples',3).map(([q,l,f])=>[q*factor**3,l,f]);ensure(c.samples.length<=200&&c.samples.every(r=>r[0]>0),'Enter up to 200 samples with positive flow.')}
+ if(auto&&(bak||two)){c.samples=parse('samples',3).map(([q,l,f])=>[converted(q,factor**3),l,f]);ensure(c.samples.length<=200&&c.samples.every(r=>r[0]>0),'Enter up to 200 samples with positive flow.')}
  else if(bak){c.ref=plus('ref');c.beta=plus('beta',true)}
  else if(two){c.ts=plus('ts');c.tg=plus('tg')}
  if(flow==='one')c.flows=[plus('qone')]
@@ -413,7 +440,7 @@ function run(index=+cursor.value){
  if(flow==='duration'){
  let t=parse('duration');ensure(t.length>1&&t.length<=366&&t[0][1]===100&&t.at(-1)[1]===0&&t.every(([q,p],i)=>q>=0&&(!i||q>=t[i-1][0]&&p<t[i-1][1])),'Enter up to 366 increasing flows and decreasing exceedance from 100% to 0%.')
  let curve=t.map(([x,y])=>[y,x]).reverse();c.flows=c.prob.map(p=>interp(curve,p))}
- c.flows=c.flows.map(x=>x*factor**3)
+ c.flows=c.flows.map(x=>converted(x,factor**3))
  models=ids.map(id=>model(c,id))
  cursor.max=c.flows.length-1;cursor.value=min(index,+cursor.max);cursor.disabled=c.flows.length===1
  results.hidden=false;exporter.disabled=false;$('error').textContent=''

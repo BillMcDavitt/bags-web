@@ -8,17 +8,26 @@ Compare bedload estimates at different discharges, inspect grain fractions and e
 
 [Download the sample workbook (.xlsm)](https://billmcdavitt.github.io/bags/BAGS-input.xlsm)
 
-1. Read **Equation guide** and select an equation in **Input B3**. All example measurements are synthetic. No macros are included.
-2. Replace the slope in B4 and check Manning’s n in B6. Enter station and elevation in meters in A–B starting on row 10.
-3. For average transport, leave B5 blank and fill C–D with flow (m³/s) and exceedance (100 down to 0). For a single flow, enter it in B5 instead.
+1. Read **Equation guide** and choose **Metric** or **English**, then select an equation in **B3**. All example measurements are synthetic. No macros are included.
+2. Replace the slope in B4 and check Manning’s n in B6. Enter station and elevation in A–B starting on row 10.
+3. For average transport, leave B5 blank and fill C–D with discharge and exceedance (100 down to 0). For a single flow, enter it in B5 instead.
 4. Replace surface (E–F) or substrate (G–H) grain data as indicated. For fitting, include measured discharge and load with gravel percentage (I–K for Wilcock 2001) or load D50 (I, J, L for Bakke).
-5. Clear leftover example rows. Keep the sheet names and layout, save as .xlsm and choose **Open file** in BAGS Web. Review the inputs before using results.
+5. Clear leftover example rows. Keep the sheet names and layout, save as .xlsm and choose **Open file** in BAGS Web. Choose the tab you edited. The two tabs are independent. Review the inputs before using results.
+
+| Worksheet | Survey | Slope | Discharge | Grain size and sample D50 | Bedload |
+|---|---|---|---|---|---|
+| Metric | m | m/m | m³/s | mm | kg/min |
+| English | ft | ft/ft | ft³/s | in | lb/min |
+
+BAGS Web keeps English surveys and flows in feet and ft³/s. It converts inches to mm and lb/min to kg/min. Enter percentages from 0 to 100 on either tab.
+
+The guide follows the equation help and input forms in BAGS 2008.11 Update 01. Both tabs use a survey and full bed grain distributions. Original BAGS also offers bankfull width, substrate D50 alone for Parker, Klingeman & McLean, and surface fractions with D65 for Wilcock (2001). For Bakke, the web fit uses each sampled load’s D50 in place of its full distribution.
 
 ## Data inputs
 
 Select metric (m, m³/s) or US customary (ft, ft³/s). Enter reach slope as a ratio, bankfull width or a survey, and a single discharge or range. Check Inputs for your selection for the grain data and calibration your models require.
 
-Paste separate numeric CSV tables into the matching fields without headers. Open file accepts the metric template, a BAGS 2008 XLSM workbook or a saved JSON project.
+Paste separate numeric CSV tables into the matching fields without headers. Open file accepts the two-tab template, a BAGS 2008 XLSM workbook or a saved JSON project.
 
 Survey — station, elevation in the selected length units.
 
