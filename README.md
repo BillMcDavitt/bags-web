@@ -6,13 +6,13 @@ Compare bedload estimates at different discharges, inspect grain fractions and e
 
 ## Excel input template
 
-[Download the sample workbook (.xlsm)](https://billmcdavitt.github.io/bags/BAGS-input.xlsm)
+[Download the sample workbook (.xlsx)](https://billmcdavitt.github.io/bags/BAGS-input.xlsx)
 
 1. Read **Equation guide** and choose **Metric** or **English**, then select an equation in **B3**. All example measurements are synthetic. No macros are included.
 2. Replace the slope in B4 and check Manning’s n in B6. Enter station and elevation in A–B starting on row 10.
 3. For average transport, leave B5 blank and fill C–D with discharge and exceedance (100 down to 0). For a single flow, enter it in B5 instead.
 4. Replace surface (E–F) or substrate (G–H) grain data as indicated. For fitting, include measured discharge and load with gravel percentage (I–K for Wilcock 2001) or load D50 (I, J, L for Bakke).
-5. Clear leftover example rows. Keep the sheet names and layout, save as .xlsm and choose **Open file** in BAGS Web. Choose the tab you edited. The two tabs are independent. Review the inputs before using results.
+5. Clear leftover example rows. Keep the sheet names and layout, save as .xlsx and choose **Open file** in BAGS Web. Choose the tab you edited. The two tabs are independent. Review the inputs before using results.
 
 | Worksheet | Survey | Slope | Discharge | Grain size and sample D50 | Bedload |
 |---|---|---|---|---|---|
