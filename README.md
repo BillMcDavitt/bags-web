@@ -4,9 +4,41 @@
 
 Compare bedload estimates at different discharges, inspect grain fractions and export results. Start with the synthetic example or open a BAGS 2008 workbook in a current browser. The application processes selected files locally and does not execute Excel macros. Save a JSON project before closing the page.
 
+## Data inputs
+
+Select metric (m, m³/s) or US customary (ft, ft³/s). Enter reach slope as a ratio, bankfull width or a survey, and a single discharge or range. Check Inputs for your selection for the grain data and calibration your models require.
+
+Paste separate numeric CSV tables into the matching fields without headers. Open file accepts a BAGS 2008 XLSM workbook or a saved JSON project.
+
+Survey — station, elevation in the selected length units.
+
+Surface or substrate — grain size (mm), cumulative percent finer (0–100). Use separate distributions.
+
+Flow duration — increasing discharge, decreasing exceedance (%) from 100 to 0. For daily records enter one discharge per line without dates.
+
+Calibration — discharge, total load (kg/min), then gravel percentage for two-fraction or load D50 (mm) for Bakke. Supply at least two observations when fitting.
+
+Surface grain distribution example
+
+```csv
+0.5,0
+1,4
+2,12
+4,17
+8,25
+16,38
+32,58
+64,83
+128,100
+```
+
+## Downloads
+
+Select CSV or Excel (.xlsx) beside Download results for discharge and bedload rates for all selected models. Save project keeps editable inputs in JSON.
+
 ## Attribution
 
-The USDA Forest Service distributes BAGS (Bedload Assessment in Gravel-bedded Streams), a public-domain government program. This adaptation uses the November 2008 Excel workbook, Update 01.
+U.S. Forest Service staff contributed to the original BAGS project. The USDA Forest Service distributes BAGS (Bedload Assessment in Gravel-bedded Streams), a public-domain government program. This adaptation uses the November 2008 Excel workbook, Update 01.
 
 Dr. Yantao Cui designed and coded the original BAGS software. The workbook names John Pitlick, Peter Wilcock, John Potyondy, Paul Bakke and Yantao Cui as major technical contributors.
 
