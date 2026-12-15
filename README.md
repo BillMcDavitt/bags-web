@@ -4,11 +4,21 @@
 
 Compare bedload estimates at different discharges, inspect grain fractions and export results. Start with the synthetic example or open a BAGS 2008 workbook in a current browser. The application processes selected files locally and does not execute Excel macros. Save a JSON project before closing the page.
 
+## Excel input template
+
+[Download the sample workbook (.xlsm)](https://billmcdavitt.github.io/bags/BAGS-input.xlsm)
+
+1. Read **Equation guide** and select an equation in **Input B3**. All example measurements are synthetic. No macros are included.
+2. Replace the slope in B4 and check Manning’s n in B6. Enter station and elevation in meters in A–B starting on row 10.
+3. For average transport, leave B5 blank and fill C–D with flow (m³/s) and exceedance (100 down to 0). For a single flow, enter it in B5 instead.
+4. Replace surface (E–F) or substrate (G–H) grain data as indicated. For fitting, include measured discharge and load with gravel percentage (I–K for Wilcock 2001) or load D50 (I, J, L for Bakke).
+5. Clear leftover example rows. Keep the sheet names and layout, save as .xlsm and choose **Open file** in BAGS Web. Review the inputs before using results.
+
 ## Data inputs
 
 Select metric (m, m³/s) or US customary (ft, ft³/s). Enter reach slope as a ratio, bankfull width or a survey, and a single discharge or range. Check Inputs for your selection for the grain data and calibration your models require.
 
-Paste separate numeric CSV tables into the matching fields without headers. Open file accepts a BAGS 2008 XLSM workbook or a saved JSON project.
+Paste separate numeric CSV tables into the matching fields without headers. Open file accepts the metric template, a BAGS 2008 XLSM workbook or a saved JSON project.
 
 Survey — station, elevation in the selected length units.
 
