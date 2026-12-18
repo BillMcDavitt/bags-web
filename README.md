@@ -1,12 +1,12 @@
 # BAGS Web — An Independent Browser-Based Adaptation
 
-**Beta — Validation in Progress** · [Launch BAGS Web](https://billmcdavitt.github.io/bags/)
+**Beta — Validation in Progress** · [Launch BAGS Web](https://billmcdavitt.github.io/bags-web/)
 
 Compare bedload estimates at different discharges, inspect grain fractions and export results. Start with the synthetic example or open a BAGS 2008 workbook in a current browser. The application processes selected files locally and does not execute Excel macros. Save a JSON project before closing the page.
 
 ## Excel input template
 
-[Download the sample workbook (.xlsx)](https://billmcdavitt.github.io/bags/BAGS-input.xlsx)
+[Download the sample workbook (.xlsx)](https://billmcdavitt.github.io/bags-web/BAGS-input.xlsx)
 
 1. Read **Equation guide** and choose **Metric** or **English**, then select an equation in **B3**. All example measurements are synthetic. No macros are included.
 2. Replace the slope in B4 and check Manning’s n in B6. Enter station and elevation in A–B starting on row 10.
